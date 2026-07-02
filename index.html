@@ -293,6 +293,98 @@ canvas.drillable{cursor:pointer}
 .tbl-summary .pj-group{background:#F7F6F2}
 .tbl-summary .pj-group td{font-weight:600;font-size:11px;color:#7A7462;padding:5px 10px}
 .tbl-summary .subtotal td{background:#F0FCF8;font-weight:700}
+/* ================================================
+   スマホ対応 レスポンシブ（〜768px）
+================================================ */
+@media(max-width:768px){
+  /* 共通 */
+  .wrap{padding:12px 10px}
+  .top-bar{flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+  .login-user-info{flex-wrap:wrap}
+
+  /* タブ */
+  .tabs{flex-wrap:wrap;gap:2px;padding:4px;border-radius:8px}
+  .tab{font-size:11px;padding:7px 10px;border-radius:6px}
+
+  /* KPIカード行 */
+  .krow{grid-template-columns:repeat(2,1fr);gap:8px}
+
+  /* ===== 工数入力 ===== */
+  /* コントロールバー */
+  .ctrl-bar{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .ctrl-group{width:100%}
+  .ctrl-select{width:100%;min-width:unset;box-sizing:border-box}
+  .ctrl-bar > div[style*="margin-left:auto"],#k-ctrl-right{margin-left:0!important;flex-wrap:wrap;justify-content:flex-start;width:100%}
+  .role-toggle{width:100%}
+  .role-btn{flex:1;text-align:center}
+
+  /* 月ナビ */
+  .ctrl-bar .mnav-btn{padding:6px 14px}
+
+  /* 上長バー */
+  .mgr-bar{flex-direction:column;align-items:stretch;gap:8px}
+  .mgr-bar > div[style*="margin-left:auto"]{margin-left:0!important;flex-wrap:wrap;gap:6px}
+
+  /* 社員カード */
+  .emp-card{flex-wrap:wrap;gap:10px}
+  .emp-rate-box{width:100%}
+
+  /* カレンダーレイアウト：縦積みに */
+  .cal-layout{grid-template-columns:1fr;gap:10px}
+
+  /* カレンダーセル */
+  .cal-day{padding:4px 3px;min-height:48px}
+  .cal-day-num{font-size:11px}
+  .cal-h{font-size:9px}
+
+  /* 日別パネル */
+  .dp-daytotals{grid-template-columns:1fr 1fr}
+
+  /* 工数追加フォーム */
+  .af-r2,.af-r3,.af-row{grid-template-columns:1fr!important}
+  .af-grid{grid-template-columns:1fr!important}
+  /* マスタフォームのインラインgrid */
+  [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+
+  /* 月次集計バー */
+  .month-sum-bar{grid-template-columns:repeat(3,1fr);gap:8px}
+
+  /* エントリ編集フォーム */
+  .ei-form-r2{grid-template-columns:1fr!important}
+
+  /* 部下締め状況パネル */
+  .mgr-status-tbl th:nth-child(3),
+  .mgr-status-tbl td:nth-child(3){display:none}
+
+  /* ===== マスタメンテナンス ===== */
+  .master-layout{flex-direction:column}
+  .master-nav{width:100%;border-right:none;border-bottom:1px solid #EEECE6;display:flex;flex-wrap:wrap;padding:4px}
+  .master-nav-item{border-right:none;border-bottom:2px solid transparent;margin-right:0;margin-bottom:-1px;font-size:11px;padding:7px 10px}
+  .master-nav-item.on{border-right-color:transparent;border-bottom-color:#534AB7}
+
+  /* マスタフォームのグリッド */
+  .mpane > div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+
+  /* テーブルスクロール */
+  .tbl-wrap,.tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* ===== ログインカード ===== */
+  .login-card{width:calc(100vw - 40px);padding:28px 20px 24px}
+
+  /* ===== バナー ===== */
+  .export-ready-banner{flex-wrap:wrap;gap:8px}
+  .export-ready-banner button{margin-left:0;width:100%}
+}
+
+@media(max-width:480px){
+  .krow{grid-template-columns:1fr 1fr}
+  .month-sum-bar{grid-template-columns:repeat(2,1fr)}
+  .cal-day{min-height:40px}
+  .cal-h{display:none}  /* 超小画面は時間非表示 */
+  .tabs{gap:1px}
+  .tab{font-size:10px;padding:6px 8px}
+}
+
 /* ===== 保存状態インジケーター ===== */
 #save-indicator{position:fixed;bottom:16px;right:16px;z-index:8000;background:#1A1A1A;color:#fff;font-size:11px;font-weight:600;padding:7px 14px;border-radius:8px;opacity:0;transition:opacity .3s;pointer-events:none;display:flex;align-items:center;gap:6px}
 #save-indicator.show{opacity:1}
@@ -770,7 +862,7 @@ canvas.drillable{cursor:pointer}
         <button class="mnav-btn" onclick="kNextMonth()">›</button>
       </div>
     </div>
-    <div style="margin-left:auto;display:flex;gap:10px;align-items:flex-end">
+    <div id="k-ctrl-right" style="margin-left:auto;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
       <!-- ロール切替 -->
       <div class="ctrl-group">
         <div class="ctrl-label">ロール</div>
